@@ -7,6 +7,7 @@ const path = require("path");
 const ROOT = path.join(__dirname, "photos");
 const EXT = /\.(jpe?g|png|webp|avif|gif)$/i;
 const out = {};
+if (!fs.existsSync(ROOT)) fs.mkdirSync(ROOT, { recursive: true });
 
 const byName = (a, b) => a.localeCompare(b, "en", { numeric: true });
 const images = (dir) => fs.readdirSync(dir).filter((f) => EXT.test(f)).sort(byName);
