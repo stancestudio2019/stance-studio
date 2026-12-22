@@ -1,0 +1,97 @@
+:root {
+  --ink: #111;
+  --muted: #8a8a8a;
+  --line: #e6e6e6;
+  --bg: #fff;
+  --side-w: 342px;
+  --gap: 12px;
+  --pad: 44px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- 사이드 ---------- */
+.side {
+  position: fixed; inset: 0 auto 0 0;
+  width: var(--side-w);
+  padding: 62px 0 0 51px;
+  overflow-y: auto;
+}
+.brand { display: block; }
+.brand h1 { margin: 0; font-size: 31px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.brand p  { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+
+nav { margin-top: 46px; padding-left: 4px; }
+nav a { display: block; font-size: 17.5px; padding: 5.5px 0; color: var(--ink); transition: color .15s; }
+nav a:hover { color: var(--muted); }
+nav a[aria-current="page"] { color: var(--muted); }
+nav .gap { height: 22px; }
+nav a.minor { font-size: 14.5px; padding: 4px 0; }
+nav a.sub { font-size: 15px; padding: 3px 0 3px 16px; }
+
+/* ---------- 갤러리 ---------- */
+main { margin-left: var(--side-w); padding: 44px var(--pad) 60px 0; outline: none; }
+
+.grid { column-count: 3; column-gap: var(--gap); }
+.grid button {
+  display: block; width: 100%; padding: 0; margin: 0 0 var(--gap);
+  border: 0; background: #f2f2f2; cursor: zoom-in;
+  break-inside: avoid;
+}
+.grid img { display: block; width: 100%; height: auto; opacity: 0; transition: opacity .5s; }
+.grid img.in { opacity: 1; }
+
+.empty { margin: 0; color: var(--muted); font-size: 15px; }
+.empty code { background: #f3f3f3; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+
+/* ---------- Contact ---------- */
+.contact { max-width: 760px; }
+.contact h2 { margin: 0 0 26px; font-size: 22px; font-weight: 600; }
+.contact dl { margin: 0 0 34px; display: grid; grid-template-columns: 110px 1fr; row-gap: 10px; font-size: 16px; }
+.contact dt { color: var(--muted); }
+.contact dd { margin: 0; }
+.contact dd a { border-bottom: 1px solid var(--line); transition: border-color .15s; }
+.contact dd a:hover { border-color: var(--ink); }
+#map { width: 100%; height: 420px; background: #f2f2f2; }
+.map-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.map-note a { border-bottom: 1px solid var(--line); }
+
+/* ---------- 라이트박스 ---------- */
+.lightbox { position: fixed; inset: 0; background: rgba(255,255,255,.97); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: calc(100vw - 160px); max-height: calc(100vh - 80px); object-fit: contain; }
+.lightbox button { position: absolute; background: none; border: 0; color: var(--ink); cursor: pointer; font-family: inherit; }
+.lb-close { top: 14px; right: 22px; font-size: 40px; line-height: 1; padding: 6px 10px; }
+.lb-nav { top: 50%; transform: translateY(-50%); font-size: 54px; padding: 20px 22px; line-height: 1; color: var(--muted) !important; }
+.lb-nav:hover { color: var(--ink) !important; }
+.lb-prev { left: 8px; } .lb-next { right: 8px; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1100px) { .grid { column-count: 2; } }
+@media (max-width: 760px) {
+  :root { --pad: 16px; }
+  .side { position: static; width: auto; padding: 26px 16px 0; overflow: visible; }
+  .brand h1 { font-size: 26px; }
+  nav { margin-top: 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 20px; }
+  nav a { font-size: 16px; padding: 4px 0; }
+  nav .gap { display: none; }
+  nav a.minor { font-size: 16px; }
+  nav a.sub { font-size: 16px; padding: 4px 0; }
+  nav a.sub::before { content: "· "; color: var(--muted); }
+  main { margin-left: 0; padding: 24px var(--pad) 40px; }
+  .grid { column-count: 1; }
+  .contact dl { grid-template-columns: 84px 1fr; }
+  #map { height: 320px; }
+  .lightbox img { max-width: 100vw; max-height: calc(100vh - 120px); }
+  .lb-nav { top: auto; bottom: 8px; transform: none; font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .grid img { transition: none; } }

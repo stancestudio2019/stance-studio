@@ -1,0 +1,45 @@
+{
+  "cosmetics": [
+    "sample-01.jpg",
+    "sample-02.jpg",
+    "sample-03.jpg",
+    "sample-04.jpg",
+    "sample-05.jpg",
+    "sample-06.jpg",
+    "sample-07.jpg",
+    "sample-08.jpg"
+  ],
+  "fashion": [
+    "sample-01.jpg",
+    "sample-02.jpg",
+    "sample-03.jpg",
+    "sample-04.jpg",
+    "sample-05.jpg",
+    "sample-06.jpg",
+    "sample-07.jpg",
+    "sample-08.jpg"
+  ],
+  "personal": [],
+  "personal/seongnam": [
+    "sample-05.jpg",
+    "sample-06.jpg",
+    "sample-07.jpg",
+    "sample-08.jpg"
+  ],
+  "personal/tokyo": [
+    "sample-01.jpg",
+    "sample-02.jpg",
+    "sample-03.jpg",
+    "sample-04.jpg"
+  ],
+  "still-life": [
+    "sample-01.jpg",
+    "sample-02.jpg",
+    "sample-03.jpg",
+    "sample-04.jpg",
+    "sample-05.jpg",
+    "sample-06.jpg",
+    "sample-07.jpg",
+    "sample-08.jpg"
+  ]
+}
