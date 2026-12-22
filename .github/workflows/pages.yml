@@ -1,0 +1,52 @@
+
+# GitHub Pages 자동 배포
+# main 브랜치에 사진/파일을 올리면 build.js로 갤러리 목록을 만들고 사이트를 공개합니다.
+name: Deploy site to GitHub Pages
+ 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+ 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+ 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+ 
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+ 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+ 
+      - name: Build photo list
+        run: |
+          mkdir -p photos
+          node build.js
+ 
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp index.html style.css app.js site.config.js photos.json _site/
+          cp -r photos _site/photos
+ 
+      - uses: actions/configure-pages@v5
+ 
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+ 
+      - id: deployment
+        uses: actions/deploy-pages@v4
+ 
