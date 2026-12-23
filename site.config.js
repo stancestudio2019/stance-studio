@@ -5,6 +5,8 @@ window.SITE = {
   name: "Stance Studio",
   tagline: "Still-Life Photography",
 
+    // 사진 표시 순서: "desc" = 번호가 높은 것부터, "asc" = 낮은 것부터
+  photoOrder: "desc",
   // 메뉴 (folder = photos/ 아래 폴더 이름, label = 화면에 보이는 이름, children = 하위 메뉴)
   categories: [
     { folder: "still-life", label: "Still Life" },
