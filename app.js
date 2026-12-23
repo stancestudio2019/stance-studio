@@ -32,17 +32,37 @@
   }
 
   /* ---------- 갤러리 ---------- */
+  let galleryLabel = "";
+  let galleryCols = 0;
+
+  // 화면 폭에 따른 열 개수 (PC 3열 / 태블릿 2열 / 모바일 1열)
+  const colCount = () => (window.innerWidth <= 760 ? 1 : window.innerWidth <= 1100 ? 2 : 3);
+
   function renderGallery(key, label) {
     const files = (photos[key] || []).slice();
-    if (S.photoOrder === "desc") files.reverse();
+    if (S.photoOrder === "desc") files.reverse();   // 번호 높은 것부터
     current = files.map((f) => `photos/${key}/${encodeURIComponent(f)}`);
+    galleryLabel = label;
 
     if (!files.length) {
+      galleryCols = 0;
       main.innerHTML = `<p class="empty"><code>photos/${key}/</code> 폴더에 사진을 넣고 <code>node build.js</code>를 실행하면 여기에 나타납니다.</p>`;
       return;
     }
-    main.innerHTML = '<div class="grid">' + current.map((src, i) =>
-      `<button type="button" data-i="${i}" aria-label="${label} 사진 ${i + 1} 크게 보기"><img src="${src}" alt="${label} ${i + 1}" loading="lazy" decoding="async"></button>`
+    drawGrid();
+  }
+
+  // 사진을 왼쪽→오른쪽, 위→아래 순서로 읽히도록 열에 한 장씩 번갈아 배치
+  function drawGrid() {
+    const n = colCount();
+    galleryCols = n;
+    const cols = Array.from({ length: n }, () => []);
+    current.forEach((src, i) => cols[i % n].push(i));
+
+    main.innerHTML = '<div class="grid">' + cols.map((idxs) =>
+      '<div class="col">' + idxs.map((i) =>
+        `<button type="button" data-i="${i}" aria-label="${galleryLabel} 사진 ${i + 1} 크게 보기"><img src="${current[i]}" alt="${galleryLabel} ${i + 1}" loading="lazy" decoding="async"></button>`
+      ).join("") + "</div>"
     ).join("") + "</div>";
 
     main.querySelectorAll("img").forEach((img) => {
@@ -51,6 +71,11 @@
       img.addEventListener("error", () => img.classList.add("in"));
     });
   }
+
+  // 창 크기를 바꿔 열 개수가 달라지면 다시 배치
+  window.addEventListener("resize", () => {
+    if (galleryCols && colCount() !== galleryCols) drawGrid();
+  });
 
   main.addEventListener("click", (e) => {
     const b = e.target.closest(".grid button");
@@ -125,7 +150,7 @@
   /* ---------- 라우팅 (#still-life, #contact …) ---------- */
   function route() {
     const [h1, h2] = decodeURIComponent(location.hash.slice(1)).split("/");
-    if (h1 === "contact") { renderNav("contact", null); renderContact(); window.scrollTo(0, 0); return; }
+    if (h1 === "contact") { galleryCols = 0; renderNav("contact", null); renderContact(); window.scrollTo(0, 0); return; }
 
     const top = S.categories.find((c) => c.folder === h1) || S.categories[0];
     let key = top.folder, label = top.label;
