@@ -38,9 +38,9 @@
   // 화면 폭에 따른 열 개수 (PC 3열 / 태블릿 2열 / 모바일 1열)
   const colCount = () => (window.innerWidth <= 760 ? 1 : window.innerWidth <= 1100 ? 2 : 3);
 
-  function renderGallery(key, label) {
+  function renderGallery(key, label, order) {
     const files = (photos[key] || []).slice();
-    if (S.photoOrder === "desc") files.reverse();   // 번호 높은 것부터
+    if (order === "desc") files.reverse();   // 번호 높은 것부터
     current = files.map((f) => `photos/${key}/${encodeURIComponent(f)}`);
     galleryLabel = label;
 
@@ -154,13 +154,15 @@
 
     const top = S.categories.find((c) => c.folder === h1) || S.categories[0];
     let key = top.folder, label = top.label;
+    let order = top.photoOrder || S.photoOrder;   // 메뉴별 설정 > 기본 설정
     if (top.children && top.children.length) {
       const ch = top.children.find((c) => c.folder === h2) || top.children[0];
       key = `${top.folder}/${ch.folder}`;
       label = `${top.label} ${ch.label}`;
+      order = ch.photoOrder || order;
     }
     renderNav(key, top.folder);
-    renderGallery(key, label);
+    renderGallery(key, label, order);
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
