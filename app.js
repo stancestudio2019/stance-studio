@@ -33,7 +33,8 @@
 
   /* ---------- 갤러리 ---------- */
   function renderGallery(key, label) {
-    const files = photos[key] || [];
+    const files = (photos[key] || []).slice();
+    if (S.photoOrder === "desc") files.reverse();
     current = files.map((f) => `photos/${key}/${encodeURIComponent(f)}`);
 
     if (!files.length) {
