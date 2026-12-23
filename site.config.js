@@ -5,6 +5,7 @@ window.SITE = {
   name: "Stance Studio",
   tagline: "Still-Life Photography",
 
+  copyright: "© 2019 Stance Studio. All rights reserved.",
   // 사진 표시 순서(기본값): "desc" = 번호가 높은 것부터(10, 9, 8 …), "asc" = 낮은 것부터(1, 2, 3 …)
   // 메뉴마다 따로 정하려면 아래 categories 항목에 photoOrder를 넣으면 그 값이 우선합니다.
   photoOrder: "desc",
