@@ -6,6 +6,19 @@
   let current = [];   // 현재 화면의 사진 경로 목록 (라이트박스용)
   let lbIndex = 0;
 
+  /* ---------- 사진 저장 억제 + 저작권 표시 ---------- */
+  // 우클릭 메뉴와 끌어서 저장을 막습니다. (스크린샷·개발자도구까지는 막을 수 없는 "억제책"입니다)
+  document.addEventListener("contextmenu", (e) => {
+    if (e.target.closest(".grid, .lightbox")) e.preventDefault();
+  });
+  document.addEventListener("dragstart", (e) => {
+    if (e.target.tagName === "IMG") e.preventDefault();
+  });
+  const copy = document.createElement("p");
+  copy.className = "copyright";
+  copy.textContent = S.copyright || `\u00A9 ${new Date().getFullYear()} ${S.name}. All rights reserved.`;
+  document.querySelector(".side").appendChild(copy);
+
   /* ---------- 기본 세팅 ---------- */
   $("siteName").textContent = S.name;
   $("tagline").textContent = S.tagline;
