@@ -19,6 +19,22 @@
   copy.textContent = S.copyright || `\u00A9 ${new Date().getFullYear()} ${S.name}. All rights reserved.`;
   document.querySelector(".side").appendChild(copy);
 
+  /* ---------- 맨 위로 버튼 (모바일) ---------- */
+  const topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.className = "to-top";
+  topBtn.hidden = true;
+  topBtn.setAttribute("aria-label", "맨 위로");
+  topBtn.innerHTML = "&#8593;";
+  document.body.appendChild(topBtn);
+  topBtn.addEventListener("click", () => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  const toggleTop = () => { topBtn.hidden = window.scrollY < 500; };
+  window.addEventListener("scroll", toggleTop, { passive: true });
+  toggleTop();
+
   /* ---------- 기본 세팅 ---------- */
   $("siteName").textContent = S.name;
   $("tagline").textContent = S.tagline;
