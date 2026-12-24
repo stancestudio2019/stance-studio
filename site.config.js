@@ -5,7 +5,6 @@ window.SITE = {
   name: "Stance Studio",
   tagline: "Still-Life Photography",
 
-  copyright: "© 2019 Stance Studio. All rights reserved.",
   // 사진 표시 순서(기본값): "desc" = 번호가 높은 것부터(10, 9, 8 …), "asc" = 낮은 것부터(1, 2, 3 …)
   // 메뉴마다 따로 정하려면 아래 categories 항목에 photoOrder를 넣으면 그 값이 우선합니다.
   photoOrder: "desc",
@@ -35,13 +34,13 @@ window.SITE = {
 
     // 네이버지도 — 지도에 표시할 위치 (네이버지도에서 장소 우클릭 → 좌표 복사)
     map: {
-      // 주소를 좌표로 자동 변환해서 표시합니다 (지하 1층 같은 상세 표기는 뺀 주소)
-      geocodeQuery: "서울특별시 강남구 언주로150길 48-2",
-      // 자동 변환이 실패할 때 대신 쓰는 좌표 (임시값: 서울 시청) — 필요하면 실제 좌표로 교체
+      // 지도에 표시할 정확한 좌표 (네이버지도에서 확인한 값)
       lat: 37.521772,
       lng: 127.038101,
-      zoom: 16,
-      markerTitle: "Stance Studio"
+      zoom: 17,
+      markerTitle: "Stance Studio",
+      // 주소로 좌표를 자동 변환하고 싶으면 주소를 적으세요. 비워두면 위의 좌표를 그대로 씁니다.
+      geocodeQuery: ""
     }
   },
 
